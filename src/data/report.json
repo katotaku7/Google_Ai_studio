@@ -1,0 +1,57 @@
+{
+  "event": {
+    "nameEn": "SAGA RALLY",
+    "series": "2026 JAF ALL JAPAN RALLY CHAMPIONSHIP RD.2",
+    "titleJa": "2026年全日本ラリー選手権第2戦「SAGA RALLY」レポート",
+    "dateLabel": "2026.04.03 - 04.05",
+    "dateJa": "2026年4月3日(金)〜5日(日)",
+    "locationEn": "SAGA / TAKU / KARATSU",
+    "locationJa": "佐賀県 多久市・唐津市・佐賀市周辺",
+    "organizerJa": "グラベルモータースポーツクラブ",
+    "organizerEn": "Gravel Motorsports Club",
+    "surface": "TARMAC",
+    "stageCount": 12,
+    "totalDistanceKm": 102.14,
+    "conditions": [
+      { "leg": "Leg 1", "label": "Heavy Rain" },
+      { "leg": "Leg 1", "label": "Fog" },
+      { "leg": "Leg 2", "label": "Cloud / Wet" }
+    ]
+  },
+  "article": {
+    "headline": "雨と霧が支配した過酷な2日間",
+    "paragraphs": [
+      "Leg1は夜半からの強雨によりフルウエットかつ深い霧が発生。JN-1クラスの勝田範彦（GR YARIS Rally2）は、倒木があった難所のSS1でベストタイムを記録し首位に立つ。しかし、午後の霧のセクションで新井大輝が猛追。勝田は25.7秒差の2位で初日を終えた。Leg2では路面変化への対応に苦しみ、最終的に首位と1分1秒3差のクラス2位。コンディションの激変に翻弄される結果となった。"
+    ]
+  },
+  "quotes": [
+    {
+      "text": "反省点ばかり。気持ちの問題なのか全然乗れていなかった。次戦までにしっかりと対策する",
+      "speaker": "勝田範彦",
+      "team": "TOYOTA GAZOO Racing WRJ"
+    }
+  ],
+  "standings": [
+    {
+      "className": "JN-1",
+      "rows": [
+        { "pos": 1, "driver": "新井 大輝", "car": "Subaru WRX", "time": "1:24:45.2" },
+        { "pos": 2, "driver": "勝田 範彦", "car": "GR Yaris", "time": "+1:01.3" },
+        { "pos": 3, "driver": "鎌田 卓麻", "car": "Subaru WRX", "time": "+2:14.8" }
+      ]
+    }
+  ],
+  "readAloudText": "2026年4月3日(金)から5日(日)にかけて、佐賀県多久市、唐津市、佐賀市周辺を舞台に、JAF全日本ラリー選手権第2戦「SAGA RALLY」が開催されました。グラベルモータースポーツクラブ主催の本大会は、全12本、計102.14キロメートルのターマックSSで構成されました。\n\nレグ1は夜半からの強雨によりフルウエットかつ霧が発生する過酷な状況、レグ2は晴れ間が出るも濡れた路面が残る、極めて滑りやすいコンディションとなりました。\n\nJN-1クラスの勝田範彦選手は、倒木があった難所のSS1でベストタイムを叩き出し首位発進。しかし、霧が立ち込めた午後のセクションで新井大輝選手に突き放され、25.7秒差の2位で初日を終えます。\n\nレグ2でも路面変化への対応に苦しみ、最終的に首位と1分1秒3差のクラス2位となりました。勝田選手は「反省点ばかり。気持ちの問題なのか全然乗れていなかった。次戦までにしっかりと対策する」と悔しさを滲ませ、雪辱を誓いました。",
+  "footer": {
+    "reportNo": "Official Report #022-2026",
+    "copyright": "© 2026 MOTORSPORT MEDIA SERVICES / SAGA PREFECTURE",
+    "note": "本レポートは公式情報を元に作成された速報版です。"
+  },
+  "unverified": [
+    "順位表の新井大輝の総合タイム「1:24:45.2」は原稿に書かれていません（AI Studioが作った可能性あり）",
+    "順位表の3位「鎌田 卓麻 (Subaru WRX) +2:14.8」は原稿に書かれていません",
+    "新井大輝の車両「Subaru WRX」は原稿に書かれていません",
+    "勝田範彦のチーム名「TOYOTA GAZOO Racing WRJ」は原稿に書かれていません",
+    "フッターの「Official Report #022-2026」「© 2026 MOTORSPORT MEDIA SERVICES / SAGA PREFECTURE」は原稿に書かれていません"
+  ]
+}
