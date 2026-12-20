@@ -37,6 +37,17 @@ const RALLY_DATA = {
       quote: "反省点ばかり。気持ちの問題なのか全然乗れていなかった。次戦までにしっかりと対策する"
     }
   ],
+  // 順位表のデータ。※タイムは記事本文の「1分1秒3差」以外まだ出典未確認。
+  // 公式リザルトで確認してから公開すること。
+  standingsClass: "JN-1",
+  standingsVerified: false,
+  standings: [
+    { pos: 1, driver: "新井 大輝", car: "Subaru WRX", time: "1:24:45.2" },
+    { pos: 2, driver: "勝田 範彦", car: "GR Yaris", time: "+1:01.3" },
+    { pos: 3, driver: "鎌田 卓麻", car: "Subaru WRX", time: "+2:14.8" }
+  ],
+  // 「View Itinerary」のリンク先（大会の特別規則書PDF。スケジュールが載っている）
+  itineraryUrl: "https://app-cdn.sportity.com/b12f930f-ca0d-46fa-8c54-df0d053d57af/a64c80b1-dfaa-411b-a774-ca7557fa14a6_全日本ラリー第２戦特別規則書（最終版）.pdf",
   fullText: `2026年4月3日(金)から5日(日)にかけて、佐賀県多久市、唐津市、佐賀市周辺を舞台に、JAF全日本ラリー選手権第2戦「SAGA RALLY」が開催されました。グラベルモータースポーツクラブ主催の本大会は、全12本、計102.14キロメートルのターマックSSで構成されました。
 
 レグ1は夜半からの強雨によりフルウエットかつ霧が発生する過酷な状況、レグ2は晴れ間が出るも濡れた路面が残る、極めて滑りやすいコンディションとなりました。
@@ -44,6 +55,11 @@ const RALLY_DATA = {
 JN-1クラスの勝田範彦選手は、倒木があった難所のSS1でベストタイムを叩き出し首位発進。しかし、霧が立ち込めた午後のセクションで新井大輝選手に突き放され、25.7秒差の2位で初日を終えます。
 
 レグ2でも路面変化への対応に苦しみ、最終的に首位と1分1秒3差のクラス2位となりました。勝田選手は「反省点ばかり。気持ちの問題なのか全然乗れていなかった。次戦までにしっかりと対策する」と悔しさを滲ませ、雪辱を誓いました。`
+};
+
+const POS_COLORS: Record<number, string> = {
+  1: 'text-[#FFD700]',
+  2: 'text-[#C0C0C0]',
 };
 
 export default function App() {
@@ -159,7 +175,7 @@ export default function App() {
               className="space-y-6"
             >
               <h2 className="text-3xl font-bold border-l-8 border-rally-accent pl-4 font-display uppercase">
-                FINAL STANDINGS [JN-1]
+                FINAL STANDINGS [{RALLY_DATA.standingsClass}]
               </h2>
               
               <div className="bg-rally-stat-bg border border-rally-card-border p-6 overflow-hidden">
@@ -172,23 +188,22 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="border-b border-white/5">
-                      <td className="py-4 font-bold text-[#FFD700]">01</td>
-                      <td className="py-4 font-bold">新井 大輝 (Subaru WRX)</td>
-                      <td className="py-4 text-right font-mono text-white">1:24:45.2</td>
-                    </tr>
-                    <tr className="border-b border-white/5 text-silver">
-                      <td className="py-4 font-bold text-[#C0C0C0]">02</td>
-                      <td className="py-4 font-bold">勝田 範彦 (GR Yaris)</td>
-                      <td className="py-4 text-right font-mono text-white">+1:01.3</td>
-                    </tr>
-                    <tr className="border-b border-white/5">
-                      <td className="py-4 font-bold text-rally-text-secondary">03</td>
-                      <td className="py-4 font-bold">鎌田 卓麻 (Subaru WRX)</td>
-                      <td className="py-4 text-right font-mono text-white">+2:14.8</td>
-                    </tr>
+                    {RALLY_DATA.standings.map((row) => (
+                      <tr key={row.pos} className="border-b border-white/5">
+                        <td className={`py-4 font-bold ${POS_COLORS[row.pos] ?? 'text-rally-text-secondary'}`}>
+                          {String(row.pos).padStart(2, '0')}
+                        </td>
+                        <td className="py-4 font-bold">{row.driver} ({row.car})</td>
+                        <td className="py-4 text-right font-mono text-white">{row.time}</td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
+                {!RALLY_DATA.standingsVerified && (
+                  <p className="text-xs text-rally-text-secondary mt-4">
+                    ※ 順位表のタイムは出典確認中です。正式な結果は公式リザルトをご確認ください。
+                  </p>
+                )}
               </div>
             </motion.section>
           </article>
@@ -239,14 +254,19 @@ export default function App() {
               {/* Quick Link Style Placeholder */}
               <div className="bg-rally-accent p-6 text-white">
                 <Trophy size={32} className="mb-4 text-white" />
-                <h4 className="font-black text-xl italic uppercase mb-2">Offical Report</h4>
+                <h4 className="font-black text-xl italic uppercase mb-2">Official Report</h4>
                 <p className="text-xs opacity-90 mb-4 leading-relaxed">
                   本レポートは公式情報を元に作成された速報版です。
                 </p>
-                <div className="flex justify-between text-[10px] items-center border-t border-white/30 pt-4 cursor-pointer hover:opacity-100 opacity-80 transition-opacity">
+                <a
+                  href={RALLY_DATA.itineraryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex justify-between text-[10px] items-center border-t border-white/30 pt-4 hover:opacity-100 opacity-80 transition-opacity"
+                >
                   <span className="uppercase tracking-widest font-extrabold">View Itinerary</span>
                   <ChevronRight size={14} />
-                </div>
+                </a>
               </div>
             </div>
           </aside>
