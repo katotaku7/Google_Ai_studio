@@ -8,16 +8,20 @@
     "backgroundColor": "#080808",
     "android": {
       "package": "com.insta360.scheduler",
-      "adaptiveIcon": {
-        "backgroundColor": "#080808"
-      }
+      "adaptiveIcon": { "backgroundColor": "#080808" }
     },
     "ios": {
       "bundleIdentifier": "com.insta360.scheduler",
       "supportsTablet": false
     },
     "plugins": [
-      "expo-keep-awake"
+      "expo-keep-awake",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "SSの場所を検出するために位置情報を使用します"
+        }
+      ]
     ]
   }
 }
